@@ -1,32 +1,61 @@
 {
   "name": "universal-calci-pro",
-  "version": "0.0.10",
-  "description": "Calculator to calculate big number operations",
-  "main": "index.js",
+  "version": "1.0.0",
+  "description": "Exact big number addition, subtraction, multiplication and division for any size of number",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
   "scripts": {
-    "build": "rimraf dist && tsc"
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [
     "universal-calci-pro",
     "calculator",
     "calci",
-    "react-calculator"
+    "big number",
+    "bigint",
+    "decimal",
+    "multiply",
+    "divide",
+    "add",
+    "subtract"
   ],
   "author": "Shubham Aswal",
   "license": "ISC",
-  "files": [
-    "dist/*",
-    "README.md"
-  ],
-  "devDependencies": {
-    "@types/node": "^20.4.8"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shubhamaswal2524/universal-calculator.git"
   },
-  "browserslist": [
-    ">0.2%",
-    "not dead",
-    "not op_mini all"
-  ],
-  "dependencies": {
-    "typescript": "^5.1.6"
+  "homepage": "https://github.com/shubhamaswal2524/universal-calculator#readme",
+  "bugs": {
+    "url": "https://github.com/shubhamaswal2524/universal-calculator/issues"
+  },
+  "devDependencies": {
+    "fast-check": "^5.0.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=26",
+      "onFail": "warn"
+    }
   }
 }

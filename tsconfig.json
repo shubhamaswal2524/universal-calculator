@@ -1,14 +1,16 @@
 {
   "compilerOptions": {
-    "target": "es6",
-    "module": "commonjs",
+    "target": "ES2020",
+    "module": "nodenext",
+    "rootDir": "src",
+    "outDir": "dist",
     "declaration": true,
     "sourceMap": true,
-    "allowSyntheticDefaultImports": true,
-    "strictNullChecks": false,
-    "esModuleInterop": true,
-    "lib": ["DOM", "ES6", "DOM.Iterable", "ScriptHost", "ES2016.Array.Include"],
-    "types": ["node"]
+    "inlineSources": true,
+    "strict": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "types": []
   },
-  "include": ["./index.ts"]
+  "include": ["src"]
 }
